@@ -1,0 +1,104 @@
+.contenedor {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+h2 {
+    text-align: center;
+    color: #263746;
+    margin-bottom: 30px;
+    font-size: 24px;
+}
+
+form > div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #263746;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #2980b9;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.12);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form > div:last-child {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+button[type="submit"] {
+    background-color: #263746;
+    color: white;
+    flex: 1;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+button[type="reset"] {
+    background-color: #e2e8f0;
+    color: #263746;
+}
+
+button[type="reset"]:hover {
+    background-color: #cbd5e1;
+}
+
+/* Diseño adaptable para celulares */
+
+@media (max-width: 600px) {
+    .contenedor {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    form > div:last-child {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}

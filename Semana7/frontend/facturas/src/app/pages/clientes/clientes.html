@@ -1,0 +1,101 @@
+<div class="contenedor">
+  <h2>{{ idEditando === null ? 'Nuevo cliente' : 'Editar cliente' }}</h2>
+
+  @if (mensaje) { <div class="alerta exito">{{ mensaje }}</div> }
+  @if (error) { <div class="alerta peligro">{{ error }}</div> }
+
+  <form [formGroup]="formulario" (ngSubmit)="guardar()" class="formulario">
+
+    <div class="campo">
+      <label for="tipo">Tipo de identificación</label>
+      <select id="tipo" formControlName="tipo_identificacion">
+        @for (t of tipos; track t.codigo) {
+          <option [value]="t.codigo">{{ t.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="identificacion">Identificación *</label>
+      <input id="identificacion" type="text" formControlName="identificacion" />
+      @if (f.identificacion.touched && f.identificacion.errors) {
+        <small class="error">
+          @if (f.identificacion.errors['required']) { La identificación es obligatoria }
+          @else { Formato no válido para el tipo seleccionado }
+        </small>
+      }
+    </div>
+
+    <div class="campo ancho">
+      <label for="razon">Razón social *</label>
+      <input id="razon" type="text" formControlName="razon_social" />
+      @if (f.razon_social.touched && f.razon_social.errors) {
+        <small class="error">La razón social es obligatoria</small>
+      }
+    </div>
+
+    <div class="campo ancho">
+      <label for="direccion">Dirección</label>
+      <input id="direccion" type="text" formControlName="direccion" />
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" type="text" formControlName="telefono" />
+      @if (f.telefono.touched && f.telefono.errors) {
+        <small class="error">Debe tener entre 7 y 10 dígitos</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" formControlName="correo" />
+      @if (f.correo.touched && f.correo.errors) {
+        <small class="error">Correo no válido</small>
+      }
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="btn primario" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : (idEditando === null ? 'Guardar' : 'Actualizar') }}
+      </button>
+      @if (idEditando !== null) {
+        <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <h2>Listado de clientes</h2>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Identificación</th>
+        <th>Razón social</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of clientes; track c.id_cliente) {
+        <tr>
+          <td>{{ c.id_cliente }}</td>
+          <td>{{ nombreTipo(c.tipo_identificacion) }}</td>
+          <td>{{ c.identificacion }}</td>
+          <td>{{ c.razon_social }}</td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.correo }}</td>
+          <td>
+            <button class="btn pequeno" (click)="editar(c)">Editar</button>
+            <button class="btn pequeno peligro" (click)="eliminar(c)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7" class="vacio">No hay clientes registrados</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

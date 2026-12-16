@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+
+@media print{
+    @page{
+        size: A4;
+        margin: 0mm;
+    }
+    body *{
+        visibility: hidden;
+    }
+    .factura, .factura *{
+        visibility: visible;
+    }
+
+    .factura{
+        position:absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        box-sizing: border-box;
+    }
+    *{
+        -webkit-print-color-ajust:exact;
+        print-color-adjust: exact;
+    }
+
+}

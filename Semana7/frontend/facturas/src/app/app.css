@@ -1,0 +1,28 @@
+
+nav {
+    background-color: #1e293b;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav h2 {
+    color: white;
+    margin-right: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #334155;
+}
+
+.activo {
+    background-color: #2563eb;
+}

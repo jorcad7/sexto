@@ -1,0 +1,39 @@
+<p>nuevo-impuesto works!</p>
+<div class="contenedor">
+
+    <h2>Registrar Impuesto</h2>
+
+    <form [formGroup]="frmImpuesto" (ngSubmit)="grabar()" novalidate>
+
+        <div>
+            <label for="codigo_sri">Código SRI:</label>
+            <input
+                type="text" formControlName="codigo_sri" placeholder="Ingrese el código SRI" required>
+        </div>
+
+        <div>
+            <label for="codigo_porcentaje">Código Porcentaje:</label>
+            <input
+                type="text" formControlName="codigo_porcentaje" placeholder="Ingrese el código porcentaje"
+                required>
+        </div>
+        <div>
+            <label for="descripcion">Descripción:</label>
+            <input
+                type="text" formControlName="descripcion" placeholder="Ingrese la descripción" required>
+        </div>
+        <div>
+            <label for="porcentaje">Porcentaje (%):</label>
+            <input
+                type="number" formControlName="porcentaje" placeholder="Ingrese el porcentaje"
+                min="0" step="0.01" required>
+        </div>
+
+        <div>
+            <button type="submit" [disabled]="frmImpuesto.invalid">Guardar impuesto</button>
+            <button type="reset">Limpiar</button>
+        </div>
+
+    </form>
+
+</div>

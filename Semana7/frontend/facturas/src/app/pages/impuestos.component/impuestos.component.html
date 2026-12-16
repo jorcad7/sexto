@@ -1,0 +1,35 @@
+<div class="contenedor">
+
+    <h2>Listado de Impuestos</h2>
+
+    <button routerLink="nuevo-impuestos">Nuevo Impuesto</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código SRI</th>
+                <th>Código Porcentaje</th>
+                <th>Descripción</th>
+                <th>Porcentaje</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (impuesto of ListaImpuestos; track $index) {
+                <tr >
+                <td>{{ impuesto.id_impuesto }}</td>
+                <td>{{ impuesto.codigo_sri }}</td>
+                <td>{{ impuesto.codigo_porcentaje }}</td>
+                <td>{{ impuesto.descripcion }}</td>
+                <td>{{ impuesto.porcentaje }}%</td>
+            </tr>
+            }
+            
+        </tbody>
+    </table>
+
+</div>
+
+
+<router-outlet></router-outlet>

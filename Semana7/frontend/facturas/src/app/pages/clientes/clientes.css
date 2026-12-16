@@ -1,0 +1,21 @@
+.contenedor { max-width: 1000px; margin: 20px auto; font-family: sans-serif; }
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+.campo { display: flex; flex-direction: column; }
+.campo.ancho { grid-column: span 2; }
+label { font-weight: bold; margin-bottom: 4px; }
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+input.ng-invalid.ng-touched { border-color: #d33; }
+.error { color: #d33; margin-top: 3px; }
+.acciones { grid-column: span 2; display: flex; gap: 8px; }
+.btn { padding: 8px 14px; border: 1px solid #ccc; border-radius: 4px; background: #f5f5f5; cursor: pointer; }
+.btn.primario { background: #1976d2; color: #fff; border-color: #1976d2; }
+.btn.peligro { background: #d33; color: #fff; border-color: #d33; }
+.btn.pequeno { padding: 4px 8px; margin-right: 4px; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.alerta { padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+.alerta.exito { background: #e6f4ea; color: #1e7e34; }
+.alerta.peligro { background: #fdecea; color: #b71c1c; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+.tabla th { background: #f0f0f0; }
+.vacio { text-align: center; color: #888; }

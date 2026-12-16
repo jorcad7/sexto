@@ -1,0 +1,203 @@
+
+.factura {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.encabezado td {
+    width: 50%;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.encabezado p {
+    margin: 7px 0;
+}
+
+h1 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h2 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h3 {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.datos-cliente th {
+    background: #f1f5f9;
+    text-align: left;
+}
+
+.detalle th {
+    background: #1e293b;
+    color: white;
+}
+
+.detalle td {
+    text-align: center;
+}
+
+.detalle tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.totales {
+    width: 45%;
+    margin-left: auto;
+    margin-top: 20px;
+}
+
+.totales th {
+    text-align: left;
+    font-weight: normal;
+}
+
+.totales td {
+    text-align: right;
+}
+
+.total {
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+}
+
+.total th, .total td {
+    font-weight: bold;
+}
+
+.pie {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+
+/* ===== Listado ===== */
+
+.listado {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+}
+
+.listado h2 {
+    margin-bottom: 15px;
+}
+
+.tabla th {
+    background: #1e293b;
+    color: white;
+}
+
+.tabla td {
+    text-align: center;
+}
+
+.tabla tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.tabla tr.activa {
+    background: #dbeafe;
+}
+
+.estado {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: #e2e8f0;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin: 0 3px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.btn-ver {
+    background: #475569;
+}
+
+.btn-pdf {
+    background: #dc2626;
+}
+
+.btn-cerrar {
+    background: #64748b;
+}
+
+.mensaje {
+    color: #475569;
+}
+
+.mensaje.error {
+    color: #dc2626;
+}
+
+/* ===== Vista previa ===== */
+
+.barra {
+    max-width: 900px;
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.detalle td.izq {
+    text-align: left;
+}
+
+.detalle td.der {
+    text-align: right;
+}
+
+.clave {
+    font-family: monospace;
+    font-size: 11px;
+    word-break: break-all;
+}
